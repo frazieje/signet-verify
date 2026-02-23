@@ -63,33 +63,26 @@ fun SignetVerifyScreen(vm: SignetVerifyViewModel) {
             } else {
                 if (requestState.value.result != null) {
                     val result = requestState.value.result!!
-                    if (result.successful) {
-                        Text(
-                            modifier = Modifier.padding(paddingV),
-                            text = "Response from ${urlText.value}:"
-                        )
-                        Text(
-                            modifier = Modifier.padding(start = 16.dp),
-                            text = "Status: ${result.status}"
-                        )
-                        Text(
-                            modifier = Modifier.padding(start = 16.dp),
-                            text = "Length: ${result.length}"
-                        )
-                        Text(
-                            modifier = Modifier.padding(start = 16.dp),
-                            text = "Signed: ${if (result.signed) "Yes" else "No"}"
-                        )
-                        Text(
-                            modifier = Modifier.padding(start = 16.dp),
-                            text = "Verified: ${if (result.verified) "Yes" else "No"}"
-                        )
-                    } else {
-                        Text(
-                            modifier = Modifier.padding(paddingV),
-                            text = "Request Failed"
-                        )
-                    }
+                    Text(
+                        modifier = Modifier.padding(paddingV),
+                        text = "Response from ${urlText.value}:"
+                    )
+                    Text(
+                        modifier = Modifier.padding(start = 16.dp),
+                        text = "Status: ${result.status}"
+                    )
+                    Text(
+                        modifier = Modifier.padding(start = 16.dp),
+                        text = "Length: ${result.length}"
+                    )
+                    Text(
+                        modifier = Modifier.padding(start = 16.dp),
+                        text = "Signed: ${if (result.signed) "Yes" else "No"}"
+                    )
+                    Text(
+                        modifier = Modifier.padding(start = 16.dp),
+                        text = "Verified: ${if (result.verified) "Yes" else "No"}"
+                    )
                 } else {
                     Spacer(modifier = Modifier.padding(paddingV))
                 }

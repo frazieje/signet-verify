@@ -1,5 +1,6 @@
 package com.frazieje.signet_verify.network
 
+import android.util.Log
 import com.authlete.hms.HttpVerifier
 import com.authlete.hms.SignatureBaseBuilder
 import com.authlete.hms.SignatureEntry
@@ -18,27 +19,37 @@ class HttpSignatureInterceptor(private val verifier: HttpVerifier) : Interceptor
         val signatureValue = resp.header("signature")
         val signatureInputValue = resp.header("signature-input")
 
-        // Parse the Signature and Signature-Input fields.
-        val signatureField =
-            SignatureField.parse(signatureValue)
-        val signatureInputField =
-            SignatureInputField.parse(signatureInputValue)
+        var verified = false
+        if (signatureValue != null && signatureInputValue != null) {
+            // Parse the Signature and Signature-Input fields.
+            val signatureField =
+                SignatureField.parse(signatureValue)
+            val signatureInputField =
+                SignatureInputField.parse(signatureInputValue)
 
-        val signatureEntry =
-            SignatureEntry.scan(signatureField, signatureInputField)["signature_name"]!!
+            val signatureEntry =
+                SignatureEntry.scan(signatureField, signatureInputField)["signature_name"]!!
 
-        val signatureBase = SignatureBaseBuilder(OkHttpResponseSignatureContext(resp))
-            .build(signatureEntry.metadata)
+            val signatureBase = SignatureBaseBuilder(OkHttpResponseSignatureContext(resp))
+                .build(signatureEntry.metadata)
 
-        try {
-            if (!signatureBase.verify(verifier, signatureEntry.signature)) {
-                throw HttpSignatureVerificationException()
+            try {
+                verified = signatureBase.verify(verifier, signatureEntry.signature)
+
+                // TODO: Need to verify that a digest of the content actually matches the content-digest header
+            } catch (e: SignatureException) {
+                Log.d("Signet-Verify", "Signature Verification Failed", e)
             }
-        } catch (e: SignatureException) {
-            throw HttpSignatureVerificationException(e)
         }
 
-        return resp
+        return if (verified) {
+            resp
+        } else {
+            resp.newBuilder()
+                .code(589)
+                .message("Signature verification failed")
+                .build()
+        }
 
     }
 }

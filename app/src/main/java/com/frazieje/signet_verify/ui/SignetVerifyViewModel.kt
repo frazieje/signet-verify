@@ -22,19 +22,20 @@ class SignetVerifyViewModel(private val service: SignetVerifyService) : ViewMode
             return
         }
 
-        val resp = service.call(url)
-        requestFlow.value = if (resp.isSuccessful) {
+        requestFlow.value = try {
+            val resp = service.call(url)
             val plain = resp.headers()["Content-Length"]
             val appView = resp.raw().header("Content-Length")
             val netView = resp.raw().networkResponse?.header("Content-Length")
             RequestState(result = RequestResult(
-                true,
+                resp.isSuccessful,
                 resp.code(),
                 plain?.toLong() ?: appView?.toLong() ?: netView?.toLong() ?: -1,
                 resp.headers()["signature"]?.let { true } ?: false,
                 resp.headers()["signature"]?.let { true } ?: false
             ))
-        } else {
+        } catch (e: Exception) {
+            Log.d("Signet-Verify", "Request Failed", e)
             RequestState(result = RequestResult())
         }
     }
