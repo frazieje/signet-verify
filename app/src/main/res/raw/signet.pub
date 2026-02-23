@@ -1,0 +1,6 @@
+{
+  "kty": "OKP",
+  "alg": "EdDSA",
+  "crv": "Ed25519",
+  "x": "g4kIrg2uhjb3GQo9GmgPikJYdWNztq3N_ZkA-Wt-7oI"
+}

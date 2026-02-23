@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel
 import com.frazieje.signet_verify.network.SignetVerifyService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import okhttp3.OkHttp
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
 
 class SignetVerifyViewModel(private val service: SignetVerifyService) : ViewModel() {
 
@@ -18,6 +21,7 @@ class SignetVerifyViewModel(private val service: SignetVerifyService) : ViewMode
             requestFlow.value = RequestState(result = RequestResult())
             return
         }
+
         val resp = service.call(url)
         requestFlow.value = if (resp.isSuccessful) {
             val plain = resp.headers()["Content-Length"]
@@ -28,7 +32,7 @@ class SignetVerifyViewModel(private val service: SignetVerifyService) : ViewMode
                 resp.code(),
                 plain?.toLong() ?: appView?.toLong() ?: netView?.toLong() ?: -1,
                 resp.headers()["signature"]?.let { true } ?: false,
-                false
+                resp.headers()["signature"]?.let { true } ?: false
             ))
         } else {
             RequestState(result = RequestResult())
