@@ -32,7 +32,7 @@ class SignetVerifyViewModel(private val service: SignetVerifyService) : ViewMode
                 resp.code(),
                 plain?.toLong() ?: appView?.toLong() ?: netView?.toLong() ?: -1,
                 resp.headers()["signature"]?.let { true } ?: false,
-                resp.headers()["signature"]?.let { true } ?: false
+                resp.code() != 589
             ))
         } catch (e: Exception) {
             Log.d("Signet-Verify", "Request Failed", e)

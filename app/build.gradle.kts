@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
 
+    runtimeOnly(libs.google.crypto.tink.android)
     implementation(libs.retrofit)
     implementation(libs.authlete.http.message.signatures)
 

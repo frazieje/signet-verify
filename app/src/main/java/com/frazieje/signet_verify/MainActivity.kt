@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.authlete.hms.impl.JoseHttpVerifier
+import com.frazieje.signet_verify.network.HostHeaderInterceptor
 import com.frazieje.signet_verify.network.HttpSignatureInterceptor
 import com.frazieje.signet_verify.network.SignetVerifyService
 import com.frazieje.signet_verify.ui.SignetVerifyScreen
@@ -45,6 +46,7 @@ class MainActivity : ComponentActivity() {
         val httpVerifier = JoseHttpVerifier(jwk)
         val httpClient = OkHttpClient.Builder()
             .addNetworkInterceptor(HttpSignatureInterceptor(httpVerifier))
+            .addInterceptor(HostHeaderInterceptor())
             .build()
 
         Retrofit.Builder()

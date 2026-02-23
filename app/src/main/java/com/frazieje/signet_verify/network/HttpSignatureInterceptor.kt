@@ -28,7 +28,7 @@ class HttpSignatureInterceptor(private val verifier: HttpVerifier) : Interceptor
                 SignatureInputField.parse(signatureInputValue)
 
             val signatureEntry =
-                SignatureEntry.scan(signatureField, signatureInputField)["signature_name"]!!
+                SignatureEntry.scan(signatureField, signatureInputField)["signet"]!!
 
             val signatureBase = SignatureBaseBuilder(OkHttpResponseSignatureContext(resp))
                 .build(signatureEntry.metadata)
